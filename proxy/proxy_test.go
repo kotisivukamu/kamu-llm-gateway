@@ -365,7 +365,7 @@ func TestUpstreamSlugAndOverridesOnTheWire(t *testing.T) {
 	body = `{"messages":[],"model":"deepseek-v4.1-flash"}`
 	res, _ = postRaw(t, base+"/llm/cortecs/v1/chat/completions", key.secret, []byte(body), "application/json")
 	mustEqual(t, res.StatusCode, 200, "status")
-	mustEqual(t, string(up.Calls()[1].Body), `{"messages":[],"model":"deepseek-v4.1-flash","allowed_providers":["tensorix"]}`, "override body")
+	mustEqual(t, string(up.Calls()[1].Body), `{"messages":[],"model":"deepseek-v4-flash:latest","allowed_providers":["tensorix"]}`, "slug and override body")
 
 	// No rewrite: the caller's bytes go upstream untouched.
 	body = `{"model": "glm-5.3", "messages": []}`

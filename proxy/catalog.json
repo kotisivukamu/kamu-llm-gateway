@@ -345,12 +345,13 @@
       "cache_write_cost_per_mtok_usd": 0.104
     },
     "deepseek-v4.1-flash": {
-      "note": "Added 2026-10-09, replaces native deepseek-v4-flash. Reasoning + tools + image input, 1M context. Only tensorix returns structured tool_calls: aki (cortecs' default) leaks raw DSML markup into content, which breaks every agent loop. Hence the provider pin. Cortecs does not treat allowed_providers as strict, so a tensorix outage would silently degrade tools. reasoning_effort none really disables thinking here (unlike GLM).",
+      "note": "Added 2026-10-09, replaces native deepseek-v4-flash. Reasoning + tools + image input, 1M context. Sent upstream as cortecs' alias deepseek-v4-flash:latest (2026-12-08, resolves to deepseek-v4.1-flash-1017): cortecs' own deepseek-v4.1-flash slug is now served only by arkane, and with our tensorix pin the request landed on deepseek-v4-flash-0731, which silently lost image input, so every screenshot call 400'd ('does not support image input'). The alias follows cortecs' newest v4 flash, so a later swap can change behaviour without a release here; check cortecs' /v1/models (input_modalities, providers) when vision or tools break. Only tensorix returns structured tool_calls: aki (cortecs' default) leaks raw DSML markup into content, which breaks every agent loop. Hence the provider pin. Cortecs does not treat allowed_providers as strict, so a tensorix outage would silently degrade tools. reasoning_effort none really disables thinking here (unlike GLM). Prices: 1017's EUR list (0.092 / 0.55 / 0.005 per Mtok) at the catalog's usual EUR->USD rate.",
       "provider_slug": "cortecs",
-      "input_cost_per_mtok_usd": 0.208,
-      "output_cost_per_mtok_usd": 0.6228,
-      "cache_read_cost_per_mtok_usd": 0.0046,
-      "cache_write_cost_per_mtok_usd": 0.208,
+      "upstream_model_slug": "deepseek-v4-flash:latest",
+      "input_cost_per_mtok_usd": 0.1063,
+      "output_cost_per_mtok_usd": 0.6356,
+      "cache_read_cost_per_mtok_usd": 0.0058,
+      "cache_write_cost_per_mtok_usd": 0.1063,
       "request_overrides": {
         "allowed_providers": [
           "tensorix"
